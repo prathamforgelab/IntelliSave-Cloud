@@ -47,6 +47,6 @@ Use only the Supabase publishable key in the browser. Never expose a service-rol
 
 ## Supabase and Vercel
 
-IntelliSave uses the separate `PrathamForge Production Apps` Supabase project. Its home, device, and reading tables have row-level security enabled. The shared schema and official source seed live in the [SahayakAI Supabase migration](https://github.com/prathamforgelab/SahayakAI/blob/main/supabase/migrations/20261230122100_production_app_data.sql). Set the two `VITE_SUPABASE_*` values for Production, Preview, and Development in Vercel and redeploy. In Supabase Auth URL Configuration, set the Site URL to `https://intellisave-cloud.vercel.app` and allow that origin plus the Vercel preview origin pattern used by this project.
+IntelliSave uses the separate `PrathamForge Production Apps` Supabase project. Its home, device, and reading tables have row-level security enabled. The shared schema and official source seed live in the [SahayakAI Supabase migration](https://github.com/prathamforgelab/SahayakAI/blob/main/supabase/migrations/20261230122100_production_app_data.sql). Set the two `VITE_SUPABASE_*` values for Production, Preview, and Development in Vercel and redeploy. Supabase Auth allows exactly the two production app origins; add a local origin explicitly if you need local email-confirmation redirects.
 
 Vercel is currently deployed through uploaded source bundles rather than a GitHub integration, so GitHub pushes do not automatically deploy. Deploy the Vercel project again after code changes.
